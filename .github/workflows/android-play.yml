@@ -25,8 +25,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # PWABuilder's first bundle was versionCode 1: start above it.
-      VERSION_CODE: ${{ github.run_number + 1 }}
       HAS_UPLOAD_KEY: ${{ secrets.SAYYARTI_UPLOAD_KEYSTORE_BASE64 != '' && secrets.SAYYARTI_UPLOAD_KEYSTORE_PASSWORD != '' }}
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +34,10 @@ jobs:
           distribution: temurin
           java-version: 17
           cache: gradle
+
+      # PWABuilder's first bundle was versionCode 1: start above it (expressions cannot add, so do it in the shell).
+      - name: Set the version code
+        run: echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))" >> "$GITHUB_ENV"
 
       - name: Which signing secrets are set
         env:
