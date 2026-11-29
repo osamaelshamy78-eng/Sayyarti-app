@@ -58,9 +58,29 @@ jobs:
             export SAYYARTI_UPLOAD_KEYSTORE="$RUNNER_TEMP/sayyarti-upload.keystore"
             printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$SAYYARTI_UPLOAD_KEYSTORE"
           fi
-          ./gradlew bundleRelease --no-daemon
+          ./gradlew bundleRelease assembleRelease --no-daemon
           rm -f "$RUNNER_TEMP/sayyarti-upload.keystore"
           echo "Built versionCode $VERSION_CODE (signed: $HAS_UPLOAD_KEY)" >> "$GITHUB_STEP_SUMMARY"
+
+      # Installable APK for https://mambz.com/download/sayyarti (R2 bucket mambz-app-downloads, served by the
+      # mambz.com Worker). Signed with the same upload key as the bundle. Needs the repository secret
+      # MAMBZ_R2_UPLOAD_TOKEN (a Cloudflare token with "Workers R2 Storage: Edit"); without it the APK is simply not published.
+      - name: Publish the APK to mambz.com/download/sayyarti
+        if: env.HAS_UPLOAD_KEY == 'true' && github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.MAMBZ_R2_UPLOAD_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: f57ba80247fdc4da5ecfd437a37f844f
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::No MAMBZ_R2_UPLOAD_TOKEN secret: the APK was built but not published."
+            exit 0
+          fi
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          ls -l "$apk"
+          npx --yes wrangler@4.167.0 r2 object put mambz-app-downloads/android/sayyarti.apk --file "$apk" \
+            --content-type application/vnd.android.package-archive --remote
+          echo "Published: https://mambz.com/download/sayyarti" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish the signed bundle to the play-build branch
         if: env.HAS_UPLOAD_KEY == 'true' && github.event_name != 'pull_request'
