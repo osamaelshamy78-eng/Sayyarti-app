@@ -29,8 +29,8 @@ export function AdminCarsView({ lang, t, isRTL, onBack }) {
   const [adminGarages, setAdminGarages] = useState([]);
   const [maintenanceCenters, setMaintenanceCenters] = useState([]);
   const [rentals, setRentals] = useState([]);
-  const [garageForm, setGarageForm] = useState({ garage_name: "", owner_name: "", phone: "", address: "", country: "uae", rank: 0, photo_url: "" });
-  const [garagePhotoFile, setGaragePhotoFile] = useState(null);
+  const [garageForm, setGarageForm] = useState({ garage_name: "", owner_name: "", phone: "", address: "", country: "uae", rank: 0, photo_url: "", specialty: "general", description: "" });
+  const [garagePhotoFiles, setGaragePhotoFiles] = useState([]);
   const [maintenancePhotoFile, setMaintenancePhotoFile] = useState(null);
   const [maintenanceForm, setMaintenanceForm] = useState({ country: "uae", name_en: "", name_ar: "", area_en: "", area_ar: "", note_en: "", note_ar: "", map_link: "" });
   const [rentalPhotoFile, setRentalPhotoFile] = useState(null);
@@ -350,14 +350,17 @@ export function AdminCarsView({ lang, t, isRTL, onBack }) {
     try {
       const f = garageForm;
       if (!f.garage_name.trim() || !f.address.trim()) throw new Error(lang === "ar" ? "اكتب اسم الجراج والعنوان أولاً." : "Enter the garage name and address first.");
-      const uploadedPhotoUrl = await uploadAdminPhoto(garagePhotoFile, "garage");
+      const uploadedPhotoUrls = [];
+      for (const file of garagePhotoFiles) uploadedPhotoUrls.push(await uploadAdminPhoto(file, "garage"));
       const { error } = await supabase.rpc("admin_create_garage", {
         p_garage_name: f.garage_name, p_owner_name: f.owner_name, p_phone: f.phone, p_address: f.address,
-        p_country: f.country, p_lat: null, p_lng: null, p_map_link: null, p_rank: Number(f.rank), p_photo_url: uploadedPhotoUrl || f.photo_url || null
+        p_country: f.country, p_lat: null, p_lng: null, p_map_link: null, p_rank: Number(f.rank),
+        p_photo_url: uploadedPhotoUrls[0] || f.photo_url || null,
+        p_specialty: f.specialty, p_description: f.description.trim() || null, p_photo_urls: uploadedPhotoUrls,
       });
       if (error) throw error;
-      setGarageForm({ garage_name: "", owner_name: "", phone: "", address: "", country: "uae", rank: 0, photo_url: "" });
-      setGaragePhotoFile(null);
+      setGarageForm({ garage_name: "", owner_name: "", phone: "", address: "", country: "uae", rank: 0, photo_url: "", specialty: "general", description: "" });
+      setGaragePhotoFiles([]);
       await loadAll();
     } catch (error) {
       setLoginError(error?.message || t.adminUpdateError);
@@ -806,6 +809,12 @@ export function AdminCarsView({ lang, t, isRTL, onBack }) {
                 <div style={{ color: C.text, fontSize: 14, fontWeight: 800 }}>{g.garage_name}</div>
                 <div style={{ color: C.textDim, fontSize: 12, marginTop: 4 }}>{g.owner_name} · {g.phone}</div>
                 <div style={{ color: C.textDim, fontSize: 12 }}>{g.address}</div>
+                {g.description && <div style={{ color: C.text, fontSize: 12, marginTop: 5, lineHeight: 1.6, whiteSpace: "pre-line" }}>{g.description}</div>}
+                {Array.isArray(g.photo_urls) && g.photo_urls.length > 1 && (
+                  <div className="flex gap-1.5" style={{ marginTop: 7, overflowX: "auto" }}>
+                    {g.photo_urls.slice(1).map((u) => <img key={u} src={u} alt="" style={{ width: 64, height: 64, objectFit: "cover", borderRadius: 8, flexShrink: 0 }} />)}
+                  </div>
+                )}
                 <div style={{ color: C.accent, fontSize: 12, marginTop: 5 }}>{t.adminRank}: {g.rank} · {Number(g.price).toLocaleString()} {t.adminYear}</div>
                 <div style={{ color: C.textDim, fontSize: 11, marginTop: 4 }}>{t.adminStatus}: {g.status}</div>
                 {g.receipt_url && <button type="button" onClick={() => openReceipt(g.receipt_url)} style={{ display: "block", color: C.blue, fontSize: 12, marginTop: 8, background: "none", border: 0, padding: 0, cursor: "pointer" }}>{t.adminViewReceipt}</button>}
@@ -860,10 +869,26 @@ export function AdminCarsView({ lang, t, isRTL, onBack }) {
             <div style={{ color: C.text, fontWeight: 800, marginBottom: 10 }}>{t.adminAddGarage}</div>
             {[["garage_name", lang === "ar" ? "اسم الجراج" : "Garage name"],["owner_name", lang === "ar" ? "اسم المالك" : "Owner name"],["phone", lang === "ar" ? "الهاتف" : "Phone"],["address", lang === "ar" ? "العنوان" : "Address"]].map(([k,ph]) => <input key={k} placeholder={ph} value={garageForm[k]} onChange={e=>setGarageForm(v=>({...v,[k]:e.target.value}))} style={fieldStyle} />)}
             <div style={{ marginBottom: 10 }}>
-              <label style={{ display:"block", color:C.textDim, fontSize:11.5, marginBottom:6 }}>{lang === "ar" ? "صورة الجراج" : "Garage photo"}</label>
-              <input type="file" accept="image/*" onChange={e=>setGaragePhotoFile(e.target.files?.[0] || null)} style={{ ...fieldStyle, padding:9 }} />
-              {garagePhotoFile && <div style={{ color:C.accent, fontSize:11, marginTop:-5, marginBottom:8 }}>{garagePhotoFile.name}</div>}
-              {garagePhotoFile && <img src={URL.createObjectURL(garagePhotoFile)} alt="" style={{ width:"100%", height:110, objectFit:"cover", borderRadius:10, marginBottom:10 }} />}
+              <select value={garageForm.specialty} onChange={e=>setGarageForm(v=>({...v,specialty:e.target.value}))} style={fieldStyle}>
+                <option value="general">{lang === "ar" ? "صيانة عامة" : "General repair"}</option>
+                <option value="engine">{lang === "ar" ? "المحركات" : "Engine"}</option>
+                <option value="electrical">{lang === "ar" ? "كهرباء السيارات" : "Auto electrical"}</option>
+                <option value="ac">{lang === "ar" ? "التكييف والتبريد" : "AC & cooling"}</option>
+                <option value="brakes">{lang === "ar" ? "الفرامل" : "Brakes"}</option>
+              </select>
+              <textarea placeholder={lang === "ar" ? "ما الأعمال التي يقدمها الجراج؟" : "What does the garage work on?"} value={garageForm.description} onChange={e=>setGarageForm(v=>({...v,description:e.target.value}))} maxLength={1000} style={{ ...fieldStyle, minHeight: 80, fontFamily: "inherit" }} />
+              <label style={{ display:"block", color:C.textDim, fontSize:11.5, marginBottom:6 }}>{lang === "ar" ? "صور الجراج (حتى 6 صور)" : "Garage photos (up to 6)"}</label>
+              <input type="file" accept="image/*" multiple onChange={e=>{ const picked = [...(e.target.files || [])]; setGaragePhotoFiles(v=>[...v, ...picked].slice(0, 6)); e.target.value = ""; }} style={{ ...fieldStyle, padding:9 }} />
+              {garagePhotoFiles.length > 0 && (
+                <div className="grid grid-cols-3 gap-2" style={{ marginBottom: 10 }}>
+                  {garagePhotoFiles.map((file, i) => (
+                    <div key={i} style={{ position:"relative" }}>
+                      <img src={URL.createObjectURL(file)} alt="" style={{ width:"100%", aspectRatio:"1", objectFit:"cover", borderRadius:10, display:"block" }} />
+                      <button type="button" onClick={()=>setGaragePhotoFiles(v=>v.filter((_, j)=>j!==i))} style={{ position:"absolute", top:4, right:4, width:22, height:22, borderRadius:999, border:"none", background:"rgba(14,27,44,.75)", color:"#fff", fontSize:13, lineHeight:"22px", padding:0, cursor:"pointer" }}>×</button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="grid grid-cols-2 gap-2">
               <select value={garageForm.country} onChange={e=>setGarageForm(v=>({...v,country:e.target.value}))} style={fieldStyle}><option value="uae">UAE</option><option value="ksa">KSA</option><option value="egypt">Egypt</option></select>

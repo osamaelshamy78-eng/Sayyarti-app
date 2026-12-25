@@ -259,6 +259,7 @@ export default function PhotoDiagnosisView({ lang }) {
           carMakeModel: carMakeModel.trim(),
           carYear: carYear.trim(),
           category: resultCategory,
+          diagnosis: result || "",
           lang,
         }),
       });

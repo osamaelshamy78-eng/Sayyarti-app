@@ -5,6 +5,7 @@ export const GARAGES = {
     list: [
       {
         name: "Al Nahdha Auto Garage",
+        nameAr: "كراج النهضة للسيارات",
         area: { en: "Dubai & Abu Dhabi", ar: "دبي وأبوظبي" },
         note: {
           en: "Bosch-certified Toyota & Lexus hybrid specialist",
@@ -15,6 +16,7 @@ export const GARAGES = {
       },
       {
         name: "AAA Auto Garage",
+        nameAr: "كراج AAA للسيارات",
         area: { en: "Al Quoz, Dubai", ar: "القوز، دبي" },
         note: {
           en: "Full-service garage with home service option",
@@ -25,6 +27,7 @@ export const GARAGES = {
       },
       {
         name: "Kings Auto Garage",
+        nameAr: "كراج كينجز للسيارات",
         area: { en: "Dubai", ar: "دبي" },
         note: {
           en: "German luxury car repair specialist",
@@ -35,6 +38,7 @@ export const GARAGES = {
       },
       {
         name: "Aarya Auto Repair Body Shop",
+        nameAr: "آريا لإصلاح السيارات وأعمال السمكرة",
         area: { en: "Abu Dhabi", ar: "أبوظبي" },
         note: {
           en: "Specialist in Rolls Royce, Bentley, Porsche & more",
@@ -45,6 +49,7 @@ export const GARAGES = {
       },
       {
         name: "ZDegree",
+        nameAr: "زد ديجري",
         area: { en: "8 branches across the UAE", ar: "٨ فروع في الإمارات" },
         note: {
           en: "Large multi-branch service network",
@@ -55,6 +60,7 @@ export const GARAGES = {
       },
       {
         name: "Royal Swiss Auto Services",
+        nameAr: "رويال سويس لخدمات السيارات",
         area: {
           en: "Dubai, Abu Dhabi, Sharjah, Al Ain, RAK",
           ar: "دبي، أبوظبي، الشارقة، العين، رأس الخيمة",
@@ -68,6 +74,7 @@ export const GARAGES = {
       },
       {
         name: "CarMate Auto Care",
+        nameAr: "كارميت للعناية بالسيارات",
         area: { en: "Dubai & Abu Dhabi", ar: "دبي وأبوظبي" },
         note: {
           en: "Trusted auto care with free vehicle collection",
@@ -78,6 +85,7 @@ export const GARAGES = {
       },
       {
         name: "Max Garage",
+        nameAr: "ماكس كراج",
         area: { en: "Al Quoz, Dubai", ar: "القوز، دبي" },
         note: {
           en: "Independent multi-brand garage, trusted since the 1980s",
@@ -88,6 +96,7 @@ export const GARAGES = {
       },
       {
         name: "Orange Auto",
+        nameAr: "أورنج أوتو",
         area: { en: "Dubai", ar: "دبي" },
         note: {
           en: "Family-owned specialist in BMW, Audi & Porsche",
@@ -98,6 +107,7 @@ export const GARAGES = {
       },
       {
         name: "Drums Auto Service Center",
+        nameAr: "مركز درمز لخدمة السيارات",
         area: { en: "Mussafah, Abu Dhabi", ar: "مصفح، أبوظبي" },
         note: {
           en: "Full-service multi-brand workshop with 1,500+ reviews",
@@ -108,6 +118,7 @@ export const GARAGES = {
       },
       {
         name: "KM Garage",
+        nameAr: "كراج KM",
         area: { en: "7 branches across the UAE", ar: "٧ فروع في الإمارات" },
         note: {
           en: "ISO 9001-certified workshop, operating since 1983",
@@ -124,6 +135,7 @@ export const GARAGES = {
     list: [
       {
         name: "Wahj Al Remal Workshop",
+        nameAr: "ورشة وهج الرمال",
         area: { en: "Riyadh", ar: "الرياض" },
         note: {
           en: "Well-equipped workshop, strong with Jeep, Chrysler, Dodge",
@@ -134,6 +146,7 @@ export const GARAGES = {
       },
       {
         name: "Technocar",
+        nameAr: "تكنوكار",
         area: { en: "Riyadh", ar: "الرياض" },
         note: {
           en: "Loyal customer base, competitive rates",
@@ -144,6 +157,7 @@ export const GARAGES = {
       },
       {
         name: "Fix Auto Service (Gulf Motors Company)",
+        nameAr: "فيكس أوتو سيرفس (شركة الخليج للسيارات)",
         area: { en: "Riyadh", ar: "الرياض" },
         note: {
           en: "Global Fix Network partner in the Kingdom",
@@ -160,6 +174,7 @@ export const GARAGES = {
     list: [
       {
         name: "Caps Auto Egypt",
+        nameAr: "كابس أوتو مصر",
         area: { en: "Cairo", ar: "القاهرة" },
         note: {
           en: "Multi-brand car service center",
@@ -170,6 +185,7 @@ export const GARAGES = {
       },
       {
         name: "CRANK BMW & MINI",
+        nameAr: "كرانك لسيارات BMW وميني",
         area: { en: "Cairo", ar: "القاهرة" },
         note: {
           en: "BMW & MINI specialist workshop",
@@ -180,6 +196,7 @@ export const GARAGES = {
       },
       {
         name: "Jaguar Joseph Tito Service Centre",
+        nameAr: "مركز خدمة جاكوار - جوزيف تيتو",
         area: { en: "Cairo", ar: "القاهرة" },
         note: {
           en: "Jaguar specialist service center",
@@ -190,6 +207,7 @@ export const GARAGES = {
       },
       {
         name: "A To Z Car Service",
+        nameAr: "A To Z لخدمة السيارات",
         area: { en: "Fifth Settlement, Cairo", ar: "التجمع الخامس، القاهرة" },
         note: {
           en: "Multi-brand car service center",
@@ -200,6 +218,7 @@ export const GARAGES = {
       },
       {
         name: "King of French Renault Company",
+        nameAr: "شركة ملك الفرنساوي - رينو",
         area: { en: "Alexandria & Giza", ar: "الإسكندرية والجيزة" },
         note: {
           en: "Renault specialist, genuine parts",
@@ -210,6 +229,7 @@ export const GARAGES = {
       },
       {
         name: "Nacita Auto Care",
+        nameAr: "ناسيتا لصيانة السيارات",
         area: { en: "New Cairo & Smart Village", ar: "القاهرة الجديدة وسمارت فيلدج" },
         note: {
           en: "Multi-branch mechanical repair specialist",
